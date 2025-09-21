@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARTYLAND KIDS - Paquetes Infantiles</title>
+<style>
+  body { font-family: 'Comic Sans MS', cursive, sans-serif; margin:0; background:#f8fafc; color:#222;}
+  
+  /* Header con animación */
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #ff6f61, #ffcc00, #6b46c1, #2b6cb0);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .titulo {
+    margin: 0;
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffcc00, #ff6f61, #ff1493, #6b46c1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: colorShift 6s linear infinite;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .subtitulo {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+  }
+
+  /* Globos / confeti animados */
+  .decoracion {
+    position: absolute;
+    font-size: 2rem;
+    animation: flotar 8s linear infinite;
+  }
+
+  .decoracion:nth-child(1) { left:10%; top:20%; animation-duration: 6s;}
+  .decoracion:nth-child(2) { left:80%; top:25%; animation-duration: 9s;}
+  .decoracion:nth-child(3) { left:20%; top:60%; animation-duration: 7s;}
+  .decoracion:nth-child(4) { left:70%; top:70%; animation-duration: 10s;}
+  .decoracion:nth-child(5) { left:50%; top:10%; animation-duration: 11s;}
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes colorShift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  @keyframes flotar {
+    0% { transform: translateY(0) rotate(0deg); opacity:1;}
+    50% { transform: translateY(-30px) rotate(20deg); opacity:0.8;}
+    100% { transform: translateY(0) rotate(-20deg); opacity:1;}
+  }
+
+  .container { max-width:1100px; margin:20px auto; padding:0 15px;}
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 4px 10px rgba(0,0,0,0.08); display:flex; flex-direction:column; justify-content:space-between;}
+  .card h2 { margin:0; color:#2b6cb0;}
+  .card p { margin:10px 0;}
+  .price { font-size:1.4rem; font-weight:bold; margin:10px 0; color:#1a202c;}
+  .btn { background:#2b6cb0; color:#fff; padding:10px 15px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; transition:.2s;}
+  .btn:hover { background:#234e85;}
+  footer { text-align:center; margin-top:30px; padding:15px; background:#f1f5f9; font-size:.9rem; color:#555;}
+  
+  /* Modal */
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.5); justify-content:center; align-items:center;}
+  .modal-content { background:#fff; padding:20px; border-radius:10px; width:90%; max-width:400px; }
+  .modal-content h3 { margin-top:0; color:#2b6cb0;}
+  .modal-content label { display:block; margin:10px 0 5px;}
+  .modal-content input, .modal-content select { width:100%; padding:8px; border:1px solid #ccc; border-radius:6px;}
+  .modal-content .actions { margin-top:15px; display:flex; gap:10px;}
+  .close { background:#ccc; color:#000;}
+  
+  /* Recibo */
+  #recibo { display:none; max-width:600px; margin:20px auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+  #recibo h3 { color:#2b6cb0;}
+  #recibo p { margin:6px 0;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="titulo">PARTYLAND KIDS</h1>
+  <p class="subtitulo">🎉 ¡La fiesta llega a tu casa con nuestros paquetes infantiles!</p>
+  <!-- Decoraciones -->
+  <span class="decoracion">🎈</span>
+  <span class="decoracion">⭐</span>
+  <span class="decoracion">🎊</span>
+  <span class="decoracion">🎈</span>
+  <span class="decoracion">⭐</span>
+</header>
+
+<div class="container">
+  <h2 style="text-align:center; margin-bottom:20px;">Nuestros Paquetes</h2>
+  <div class="grid">
+    <!-- Paquete Básico -->
+    <div class="card">
+      <div>
+        <h2>Básico</h2>
+        <p>Incluye: Inflable + 1 animador (3 h) + montaje y desmontaje.</p>
+        <div class="price">$2,500 MXN</div>
+      </div>
+      <button class="btn reservar" data-paquete="Básico">Reservar</button>
+    </div>
+
+    <!-- Paquete Plus -->
+    <div class="card">
+      <div>
+        <h2>Plus</h2>
+        <p>Incluye: Inflable + 2 animadores + pintacaritas + montaje.</p>
+        <div class="price">$4,500 MXN</div>
+      </div>
+      <button class="btn reservar" data-paquete="Plus">Reservar</button>
+    </div>
+
+    <!-- Paquete Premium -->
+    <div class="card">
+      <div>
+        <h2>Premium</h2>
+        <p>Incluye: Todo lo del Plus + mago + estación de postres + decoración temática.</p>
+        <div class="price">$7,000 MXN</div>
+      </div>
+      <button class="btn reservar" data-paquete="Premium">Reservar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recibo -->
+<div id="recibo">
+  <h3>🎟 Recibo de Reserva</h3>
+  <p><strong>Nombre:</strong> <span id="rNombre"></span></p>
+  <p><strong>Correo:</strong> <span id="rCorreo"></span></p>
+  <p><strong>Teléfono:</strong> <span id="rTelefono"></span></p>
+  <p><strong>Paquete:</strong> <span id="rPaquete"></span></p>
+  <p><strong>Precio:</strong> <span id="rPrecio"></span></p>
+  <p style="margin-top:15px; font-weight:bold; color:#2b6cb0;">¡Gracias por reservar con PARTYLAND KIDS! Nos pondremos en contacto contigo pronto. 🎉</p>
+</div>
+
+<footer>
+  © 2025 PARTYLAND KIDS · Entretenimiento móvil para fiestas infantiles
+</footer>
+
+<!-- Modal de reserva -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Reservar paquete</h3>
+    <form id="formReserva">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" required>
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" required>
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" required>
+      <label for="paquete">Paquete</label>
+      <select id="paquete" required>
+        <option value="">Seleccione...</option>
+        <option value="Básico">Básico - $2,500</option>
+        <option value="Plus">Plus - $4,500</option>
+        <option value="Premium">Premium - $7,000</option>
+      </select>
+      <div class="actions">
+        <button type="submit" class="btn">Confirmar</button>
+        <button type="button" class="btn close">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('formReserva');
+  const selectPaquete = document.getElementById('paquete');
+  const recibo = document.getElementById('recibo');
+
+  // Abrir modal
+  document.querySelectorAll('.reservar').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      modal.style.display='flex';
+      selectPaquete.value = btn.dataset.paquete;
+    });
+  });
+
+  // Cerrar modal
+  document.querySelector('.close').addEventListener('click', ()=> modal.style.display='none');
+  window.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none' });
+
+  // Mostrar recibo
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    document.getElementById('rNombre').textContent = form.nombre.value;
+    document.getElementById('rCorreo').textContent = form.correo.value;
+    document.getElementById('rTelefono').textContent = form.telefono.value;
+    document.getElementById('rPaquete').textContent = form.paquete.value;
+
+    let precio = "";
+    if(form.paquete.value==="Básico") precio="$2,500 MXN";
+    if(form.paquete.value==="Plus") precio="$4,500 MXN";
+    if(form.paquete.value==="Premium") precio="$7,000 MXN";
+    document.getElementById('rPrecio').textContent = precio;
+
+    recibo.style.display="block";
+    modal.style.display='none';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
